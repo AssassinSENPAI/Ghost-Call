@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GhostCall.Views.SignUpPage"
+             Title="Create Your Profile"
+             Shell.NavBarIsVisible="False">
+    <Grid>
+        <GraphicsView x:Name="backgroundView" />
+        <ScrollView>
+            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" WidthRequest="350" Spacing="10" Padding="0, 40">
+                <Border Padding="30" BackgroundColor="#40FFFFFF">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="24"/>
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="15">
+                        <Label Text="Create Your Profile" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" TextColor="White">
+                            <Label.Shadow>
+                                <Shadow Brush="Black" Offset="2,2" Radius="5" Opacity="0.5" />
+                            </Label.Shadow>
+                        </Label>
+
+                        <Entry x:Name="NameEntry" Placeholder="Your Full Name" />
+                        <Entry x:Name="BusinessNameEntry" Placeholder="Your Business Name" />
+                        <Editor x:Name="DescriptionEditor" Placeholder="Describe your business and what you sell..." HeightRequest="100" AutoSize="Disabled"/>
+                        <Entry x:Name="CtaEntry" Placeholder="Desired Call to Action (e.g., 'book a demo')" />
+                        <Entry x:Name="EmailEntry" Placeholder="Your Email Address" Keyboard="Email" />
+                        <Entry x:Name="PasswordEntry" Placeholder="Create a Password" IsPassword="True" />
+
+                        <Button Text="Sign Up &amp; Log In" Clicked="OnSignUpClicked" Style="{StaticResource CtaButton}" Margin="0,10,0,0"/>
+
+                        <Label HorizontalOptions="Center" TextColor="White">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Already have an account? "/>
+                                    <Span Text="Sign In" TextColor="#A855F7" FontAttributes="Bold" TextDecorations="Underline">
+                                        <Span.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnSignInTapped" />
+                                        </Span.GestureRecognizers>
+                                    </Span>
+                                </FormattedString>
+                            </Label.FormattedText>
+                            <Label.Shadow>
+                                <Shadow Brush="Black" Offset="1,1" Radius="3" Opacity="0.6" />
+                            </Label.Shadow>
+                        </Label>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

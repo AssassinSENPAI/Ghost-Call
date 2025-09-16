@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "715915341394",
+    "project_id": "ghost-call-tool",
+    "storage_bucket": "ghost-call-tool.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:715915341394:android:f8a2abe01101297892b98b",
+        "android_client_info": {
+          "package_name": "com.ghostlykyute.ghostcall"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyApN_xelXzpk0k2LMwYyRx035Y52roC9R0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

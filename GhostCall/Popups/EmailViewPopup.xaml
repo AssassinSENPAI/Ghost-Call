@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="GhostCall.Popups.EmailViewPopup"
+             Color="Transparent">
+	<Border BackgroundColor="White" Stroke="LightGray" StrokeThickness="1" Padding="20" HorizontalOptions="Center" VerticalOptions="Center" WidthRequest="500">
+		<Border.StrokeShape>
+			<RoundRectangle CornerRadius="16"/>
+		</Border.StrokeShape>
+		<VerticalStackLayout Spacing="15">
+			<Label Text="Email Content" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center"/>
+			<BoxView HeightRequest="1" Color="LightGray"/>
+
+			<ScrollView HeightRequest="300">
+				<VerticalStackLayout Spacing="10">
+					<Label>
+						<Label.FormattedText>
+							<FormattedString>
+								<Span Text="Subject: " FontAttributes="Bold"/>
+								<Span x:Name="SubjectLabel" Text=""/>
+							</FormattedString>
+						</Label.FormattedText>
+					</Label>
+					<Label x:Name="BodyLabel" Text="" LineBreakMode="WordWrap"/>
+				</VerticalStackLayout>
+			</ScrollView>
+
+			<Button Text="Close" Clicked="CloseButton_Clicked" HorizontalOptions="End"/>
+		</VerticalStackLayout>
+	</Border>
+</toolkit:Popup>

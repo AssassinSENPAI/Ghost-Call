@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:GhostCall.ViewModels"
+             xmlns:models="clr-namespace:GhostCall.Models"
+             x:Class="GhostCall.Views.SentPage"
+             x:DataType="viewModels:MainViewModel"
+             Title="Sent">
+    <Grid Padding="20">
+        <CollectionView ItemsSource="{Binding SentToDisplay}" SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Grid>
+                    <Label Text="You haven't sent any emails yet." 
+                           HorizontalOptions="Center" 
+                           VerticalOptions="Center" 
+                           FontAttributes="Italic" 
+                           TextColor="White">
+                        <Label.Shadow>
+                            <Shadow Brush="Black" Offset="1,1" Radius="3" Opacity="0.6" />
+                        </Label.Shadow>
+                    </Label>
+                </Grid>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Lead">
+                    <Border Margin="0,0,0,10" Padding="15" Stroke="LightGreen" StrokeThickness="1">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                        <!-- FIX: Main container is now a VerticalStackLayout -->
+                        <VerticalStackLayout Spacing="10">
+                            <!-- Summary Section (Clickable) -->
+                            <Grid>
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:MainViewModel}}, Path=ExpandEmailCommand}"
+                                                          CommandParameter="{Binding .}"/>
+                                </Grid.GestureRecognizers>
+                                <VerticalStackLayout Spacing="5">
+                                    <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="16" />
+                                    <Label Text="{Binding SentSubject}" FontAttributes="Italic" />
+                                    <Label Text="{Binding SentBody}" FontSize="12" TextColor="DarkGray" MaxLines="2" LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding SentDate, StringFormat='Sent on {0:MMMM d, yyyy}'}" FontSize="10" TextColor="Gray" HorizontalOptions="End" />
+                                </VerticalStackLayout>
+                            </Grid>
+
+                            <!-- Expanded Section (Visible when IsExpanded is true) -->
+                            <Border Padding="10" BackgroundColor="#0A000000" IsVisible="{Binding IsExpanded}">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="8"/>
+                                </Border.StrokeShape>
+                                <VerticalStackLayout Spacing="5">
+                                    <Label FontAttributes="Bold" Text="{Binding SentSubject}" />
+                                    <BoxView HeightRequest="1" Color="#20000000" Margin="0,5"/>
+                                    <Label Text="{Binding SentBody}" LineBreakMode="WordWrap"/>
+                                </VerticalStackLayout>
+                            </Border>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
+

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:GhostCall.ViewModels"
+             xmlns:models="clr-namespace:GhostCall.Models"
+             x:Class="GhostCall.Views.DraftsPage"
+             x:DataType="viewModels:MainViewModel"
+             Title="Drafts">
+
+    <!-- FIX: Removed the ResourceDictionary from here -->
+    
+    <Grid Padding="20" RowDefinitions="Auto, *">
+        <HorizontalStackLayout Grid.Row="0" HorizontalOptions="End" Margin="0,0,10,5" Spacing="8">
+            <Label Text="Select All" VerticalOptions="Center" FontSize="12" TextColor="White">
+                <Label.Shadow>
+                    <Shadow Brush="Black" Offset="1,1" Radius="3" Opacity="0.6" />
+                </Label.Shadow>
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ToggleSelectAllDraftsCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
+            <CheckBox IsChecked="{Binding SelectAllDraftsIsChecked}" />
+        </HorizontalStackLayout>
+        
+        <CollectionView Grid.Row="1" ItemsSource="{Binding DraftsToDisplay}" SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Grid>
+                    <Label Text="No drafts ready. Go find some leads!" HorizontalOptions="Center" VerticalOptions="Center" FontAttributes="Italic" TextColor="White">
+                        <Label.Shadow>
+                            <Shadow Brush="Black" Offset="1,1" Radius="3" Opacity="0.6" />
+                        </Label.Shadow>
+                    </Label>
+                </Grid>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Lead">
+                    <Border Margin="0,0,0,10" Padding="15" Stroke="LightGray" StrokeThickness="1">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="10">
+                            <!-- Summary Section (Clickable) -->
+                            <Grid>
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:MainViewModel}}, Path=ExpandEmailCommand}"
+                                                          CommandParameter="{Binding .}"/>
+                                </Grid.GestureRecognizers>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Label Grid.Row="0" Grid.Column="0" Text="{Binding Name}" FontAttributes="Bold" FontSize="16" />
+                                <CheckBox Grid.Row="0" Grid.Column="1" IsChecked="{Binding IsSelected}" />
+                                <VerticalStackLayout Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Spacing="5" Margin="0,10,0,0">
+                                    <Label FontAttributes="Bold" Text="{Binding DraftSubject}" />
+                                    <Label Text="{Binding DraftBody}" FontSize="12" TextColor="DarkGray" MaxLines="3" LineBreakMode="TailTruncation" />
+                                </VerticalStackLayout>
+                            </Grid>
+                            
+                            <!-- Expanded Section -->
+                            <Border Padding="10" BackgroundColor="#0A000000" IsVisible="{Binding IsExpanded}">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="8"/>
+                                </Border.StrokeShape>
+                                <VerticalStackLayout Spacing="5">
+                                    <Label Text="Subject" FontSize="10" TextColor="Gray"/>
+                                    <Entry Text="{Binding DraftSubject}" FontAttributes="Bold" />
+                                    <BoxView HeightRequest="1" Color="#20000000" Margin="0,5"/>
+                                    <Label Text="Body" FontSize="10" TextColor="Gray"/>
+                                    <Editor Text="{Binding DraftBody}" AutoSize="TextChanges" HeightRequest="200"/>
+                                    <Button Text="Send This Email" 
+                                            HorizontalOptions="End" 
+                                            Margin="0,10,0,0"
+                                            Style="{StaticResource CtaButton}"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:MainViewModel}}, Path=SendIndividualEmailCommand}"
+                                            CommandParameter="{Binding .}"/>
+                                </VerticalStackLayout>
+                            </Border>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        
+        <Border Grid.Row="1" VerticalOptions="End" HorizontalOptions="Center" Margin="0,0,0,20" Padding="10" BackgroundColor="#CCFFFFFF" IsVisible="{Binding AreAnyDraftsSelected}">
+             <Border.StrokeShape>
+                <RoundRectangle CornerRadius="24"/>
+            </Border.StrokeShape>
+            <Button Text="Send Selected Emails" Command="{Binding SendEmailsCommand}" Style="{StaticResource CtaButton}" />
+        </Border>
+    </Grid>
+</ContentPage>
+

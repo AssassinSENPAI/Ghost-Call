@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GhostCall.Views.LoginPage"
+             Shell.NavBarIsVisible="False">
+    <Grid>
+        <GraphicsView x:Name="backgroundView" />
+        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" WidthRequest="350" Spacing="10">
+            <Border Padding="30" BackgroundColor="#40FFFFFF">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="24"/>
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="20">
+                    <Label Text="Welcome to Ghost Call" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" TextColor="White">
+                        <Label.Shadow>
+                            <Shadow Brush="Black" Offset="2,2" Radius="5" Opacity="0.5" />
+                        </Label.Shadow>
+                    </Label>
+                    <Entry x:Name="EmailEntry" Placeholder="Email" Keyboard="Email" />
+                    <Entry x:Name="PasswordEntry" Placeholder="Password" IsPassword="True" />
+                    <Button Text="Sign In" Clicked="OnLoginClicked" Style="{StaticResource CtaButton}" />
+                    <Label HorizontalOptions="Center" TextColor="White">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Don't have an account? "/>
+                                <Span Text="Sign Up" TextColor="#A855F7" FontAttributes="Bold" TextDecorations="Underline">
+                                    <Span.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnSignUpTapped" />
+                                    </Span.GestureRecognizers>
+                                </Span>
+                            </FormattedString>
+                        </Label.FormattedText>
+                        <Label.Shadow>
+                            <Shadow Brush="Black" Offset="1,1" Radius="3" Opacity="0.6" />
+                        </Label.Shadow>
+                    </Label>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
